@@ -1,7 +1,6 @@
-#Author:mizoc <yaesuft729@gmail.com>
+#Author:mizoc
 #Repository:https://github.com/mizoc/dotfiles
 #License:MIT
-#@ (#) My .zshrc
 #
 # --------------------------------------------------------------------------
 #  ____  _____/ /_  __________   ____  / __/  ____ ___  (_)___  ____  _____
@@ -23,10 +22,8 @@ export GOOS=linux
 export GOARCH=amd64
 export GOPATH=$HOME/go
 
-# path
-export PATH="$PATH:/sbin"
-export PATH=$PATH:$HOME/bin/bin/:"/home/taichi/.local/bin:/snap/bin"
-export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$PATH:$HOME/bin/bin/:$HOME/.local/bin:/snap/bin:/sbin"
+export EDITOR=vim
 
 
 # システムごとの設定ファイル(~/.zsh_ownrc)があれば読み込む
@@ -92,9 +89,6 @@ setopt inc_append_history #save history without waiting it finishes
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
-
-# editor
-export EDITOR=vim
 
 # fzf
 test -f ~/.fzf.zsh && source ~/.fzf.zsh
@@ -482,15 +476,29 @@ function crontab()
 #youtube downloader
 #Audio:  $ydl URL
 #Video:  $ydl -v URL
+#OPTION P shift??? case??
 function ydl()
 {
+  local PLAYLIST_FLAG=
+  local VIDEO_FLAG=
+  local OPT=
+
+  while getopts pv: OPT;do
+    case $OPT in
+      p) PLAYLIST_FLAG=TRUE;;
+      v) VIDEO_FLAG=TRUE;;
+    esac
+  done
+  shift `expr $OPTIND - 1`
+
   if type "youtube-dl" >/dev/null 2>&1; then
-    if test "$1" = "-v";then
+    if test "$VIDEO_FLAG" = "TRUE";then
         shift
-        youtube-dl -i --quiet --merge-output-format mp4 -f 'bestvideo+bestaudio[ext=m4a]' -o %(title)s.%(ext)s "$1"
+        youtube-dl -i --quiet --merge-output-format mp4 -f 'bestvideo+bestaudio[ext=m4a]' -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
     else
-        youtube-dl -i --quiet --extract-audio --audio-format mp3 --audio-quality 0 -o %(title)s.%(ext)s "$1"
+      youtube-dl -i --quiet --extract-audio --audio-format flac --audio-quality 0 -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
     fi
+
   else
     ydl $@
   fi

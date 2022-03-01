@@ -333,6 +333,12 @@ vmap t <Plug>(VTranslate)
 ".mdをmarkdown形式として読み込ませる
 autocmd BufNewFile,BufRead *.{md,mdwn,mkd,mkdn,mark*} set filetype=markdown
 
+"change cursor when insert mode
+let &t_ti .= "\e[1 q"
+let &t_SI .= "\e[5 q"
+let &t_EI .= "\e[1 q"
+let &t_te .= "\e[0 q"
+
 "Setting of preview-markdown
 let g:preview_markdown_vertical = 1
 " let g:preview_markdown_parser = mdr

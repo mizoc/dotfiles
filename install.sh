@@ -1,5 +1,5 @@
 #!/bin/bash
-#Author:mizoc <yaesuft729@gmail.com>
+#Author:mizoc
 #Licence:MIT
 
 #DL
@@ -103,6 +103,10 @@ git config --global commit.template ~/.commit_template
 [ -f ~/src/vim ] || git clone https://github.com/vim/vim ~/src/vim
 #vim configure option
 # ./configure --prefix=/usr/local  --with-features=huge  --enable-multibyte  --enable-perlinterp  --enable-terminal  --enable-python3interp  --enable-rubyinterp  --enable-luainterp  --with-luajit  --enable-fail-if-missing --enable-gui=gtk2
+
+#amixer
+amixer -c 0 sset "Auto-Mute Mode" Disabled
+sudo alsactl store
 
 #Last msg
 echo OK, installed.
