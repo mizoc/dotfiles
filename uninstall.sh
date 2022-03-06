@@ -1,5 +1,5 @@
 #!/bin/bash
-#Author:mizoc <yaesuft729@gmail.com>
+#Author:mizoc
 #Licence:MIT
 set -u
 export LANG=ja_JP.UTF-8

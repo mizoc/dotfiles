@@ -1,6 +1,6 @@
-"Author:mizoc <yaesuft729@gmail.com> https://github.com/mizoc/dotfiles
-"license:MIT
-"@ (#) My .vimrc
+" Author:mizoc
+" Repository:https://github.com/mizoc/dotfiles
+" License:MIT
 "                                         ____             _
 "  _   __(_)___ ___  __________    ____  / __/  ____ ___  (_)___  ____  _____
 " | | / / / __ `__ \/ ___/ ___/   / __ \/ /_   / __ `__ \/ /_  / / __ \/ ___/
@@ -12,7 +12,7 @@ call plug#begin('~/.vim/plugged')
 "simplenote
 Plug 'simplenote-vim/simplenote.vim'
 
-"c++補完
+"c++ complement
 " Plug 'justmao945/vim-clang'
 " Plug 'vim-jp/cpp-vim'
 
@@ -32,13 +32,13 @@ Plug 'itchyny/calendar.vim'
 "golang
 " Plug 'fatih/vim-go'
 
-"フォント(icon)
+"font(icon)
 Plug 'ryanoasis/vim-devicons'
 
 "show relative number
 " Plug 'vim-scripts/RltvNmbr.vim'
 
-"半角スペース可視化
+"show space
 Plug 'ntpeters/vim-better-whitespace'
 
 "minimap
@@ -52,89 +52,89 @@ Plug 'skanehira/preview-markdown.vim'
 "complete markdown
 Plug 'gabrielelana/vim-markdown'
 
-"tab補完
+"tab complement
 Plug 'ervandew/supertab'
 
-"禅
+"zen
 Plug 'junegunn/goyo.vim'
 
-":ansiEscでANSIカラー表示
+":ansiEsc for showing ANSI color
 Plug 'vim-scripts/AnsiEsc.vim'
 
-"ruby end 自動入力
+"automatically insert 'end' of ruby
 Plug 'tpope/vim-endwise'
 
-"繰り返しを可能にする
+"enable repeat
 Plug 'tpope/vim-repeat'
 
-"ップレビュー一括置換
+"show preview of substitute
 Plug 'osyo-manga/vim-over'
 
-"ツリー表示
+"tree
 Plug 'scrooloose/nerdtree'
 
-"文法的間違いを指摘
+"correct literary mistakes
 Plug 'w0rp/ale'
 
-"vimでw3m
+"w3m on vim
 Plug 'yuratomo/w3m.vim'
 
-"テーブル作成(下で設定)
+"table
 Plug 'dhruvasagar/vim-table-mode'
 
-"git 関連
+"git
 Plug 'airblade/vim-gitgutter'
 
-"Gdiffを可視化
+"show Gdiff
 Plug 'tpope/vim-fugitive'
 
-"翻訳
+"translate
 Plug 'skanehira/translate.vim'
 
-"便利なもの
+"useful
 Plug 'Shougo/Unite.vim'
 Plug 'tpope/vim-surround'
 Plug 'vim-scripts/YankRing.vim'
 
-"高機能undo管理
+"undo
 Plug 'dsummersl/gundo.vim'
 
-"関数名・クラス名表示
+"show func,class name
 Plug 'Shougo/unite-outline'
 
-"非同期実行して結果を見ることができる奴
+"run
 Plug 'thinca/vim-quickrun'
 
-"カッコの自動入力
+"autocomplete parenthesis
 Plug 'kana/vim-smartinput'
 
-"gccでその行を、V後gcで選択範囲をコメントアウト
+"comment out  by gcc,gc
 Plug 'tomtom/tcomment_vim'
 Plug 'scrooloose/nerdcommenter'
 
-"選択したブロックの直感的な移動、複製
+"move block easily
 Plug 't9md/vim-textmanip'
 
-"python coding check(pep8違反じゃないかとか)
+"python coding check(pep8)
 Plug 'hynek/vim-python-pep8-indent'
 
-"インデント単位での調整が可能
+"move by indent
 Plug 'tweekmonster/braceless.vim'
 
-"airline thema(下で設定)
+"airline thema
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'ryanoasis/vim-devicons'
 
-"python 補完
+"python
 Plug 'davidhalter/jedi-vim'
 
-"多機能セレクター Ctrl-pで起動
+"selector  Ctrl-p
 Plug 'ctrlpvim/ctrlp.vim'
 Plug 'tacahiroy/ctrlp-funky'
 Plug 'suy/vim-ctrlp-commandline'
 
-"補完
+"complete
 Plug 'shougo/neocomplete.vim'
 
 "snippet
@@ -155,12 +155,11 @@ call plug#end()
 
 "viとの互換性を無効にする(INSERT中にカーソルキーが有効になる)
 set nocompatible
-"BSで削除できるものを指定する
+"backspaceで削除できるものを指定する
 " indent  : 行頭の空白
 " eol     : 改行
 " start   : 挿入モード開始位置より手前の文字
 set backspace=indent,eol,start
-"文字コードをUFT-8に設定
 set fenc=utf-8
 set encoding=utf-8
 scriptencoding utf-8
@@ -286,6 +285,14 @@ hi clear SpellBad
 hi SpellBad cterm=underline
 hi clear SpellCap
 hi SpellCap cterm=underline,bold
+
+"US keyboardのときでも'(jpの:)でコロンを打てるようにする
+if $US_KEYBOARD == 1
+  nnoremap ' :
+  nnoremap : '
+  vnoremap ' :
+  vnoremap : '
+endif
 
 "show relative number
 " autocmd BufEnter * RltvNmbr

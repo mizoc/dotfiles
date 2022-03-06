@@ -1,6 +1,7 @@
 #!/bin/bash
-#Author:mizoc <yaesuft729@gmail.com>
+#Author:mizoc
 #Licence:MIT
+
 set -u
 export LANG=ja_JP.UTF-8
 export LC_ALL=C
@@ -8,8 +9,6 @@ cd $(dirname $0)
 path=$(pwd)
 
 if test ! $(hostname) = 'mizoc-debian'; then
-  # if test ! `hostname` = 'solus';then
-  # if test ! `hostname` = 'taichi_Linux';then
   echo Downloading new version...
   git fetch origin master
   git reset --hard origin/master

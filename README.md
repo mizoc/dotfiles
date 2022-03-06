@@ -2,14 +2,14 @@
 [![MIT License](http://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
 
 ## Installtion
-install zsh, curl, git
+First of all, install zsh, curl, git.
 
 automatically:
 ```bash
 $bash -c "$(curl -L raw.github.com/mizoc/dotfiles/master/install.sh)"
 ```
 
-manually
+manually:
 ```bash
 $git clone https://github.com/mizoc/dotfiles ~/.dotfiles
 $cd $_

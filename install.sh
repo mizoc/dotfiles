@@ -26,14 +26,14 @@ cat <<END
 \__,_/\____/\__/_/ /_/_/\___/____/
 END
 
-#Make zshownrc
+#touch zshownrc
 test -f $HOME/.zsh_ownrc || cat <<END >>$HOME/.zsh_ownrc
 #This is your ~/.zsh_ownrc.
 #This file will load automaly when zsh started.
 #You can open this file by %vzo on zsh.
 END
 
-#make dirs
+#mkdirs
 mkdir -p $HOME/src
 mkdir -p $HOME/bin
 mkdir -p $HOME/tmp
@@ -46,7 +46,7 @@ mkdir -p $HOME/.config/i3
 cd $CURRENT_PATH
 ./update.sh
 
-#python pkgs
+#install python pkgs
 sudo python3 -m pip install --upgrade pip
 sudo pip install -r $CURRENT_PATH/python-pkgs.txt
 
@@ -105,8 +105,8 @@ git config --global commit.template ~/.commit_template
 # ./configure --prefix=/usr/local  --with-features=huge  --enable-multibyte  --enable-perlinterp  --enable-terminal  --enable-python3interp  --enable-rubyinterp  --enable-luainterp  --with-luajit  --enable-fail-if-missing --enable-gui=gtk2
 
 #amixer
-amixer -c 0 sset "Auto-Mute Mode" Disabled
-sudo alsactl store
+which amixer >/dev/null 2>&1 && amixer -c 0 sset "Auto-Mute Mode" Disabled
+which alsactl >/dev/null 2>&1 && sudo alsactl store
 
 #Last msg
 echo OK, installed.

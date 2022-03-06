@@ -1,5 +1,5 @@
 #!/bin/bash
-#Author:mizoc <yaesuft729@gmail.com>
+#Author:mizoc
 #Licence:MIT
 function show_ng(){
     echo "❌ $*"

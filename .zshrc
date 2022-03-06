@@ -1,6 +1,6 @@
-#Author:mizoc
-#Repository:https://github.com/mizoc/dotfiles
-#License:MIT
+# Author:mizoc
+# Repository:https://github.com/mizoc/dotfiles
+# License:MIT
 #
 # --------------------------------------------------------------------------
 #  ____  _____/ /_  __________   ____  / __/  ____ ___  (_)___  ____  _____
@@ -11,10 +11,11 @@
 
 fpath=(/usr/share/zsh/functions $fpath)
 
+# Environment variable
 export LC_CTYPE="ja_JP.UTF-8"
 export colors
 export TERM="xterm-256color"
-#export LANG=ja_JP.UTF-8
+# export LANG=ja_JP.UTF-8
 export LANG=C
 export LC_ALL=C
 
@@ -25,15 +26,22 @@ export GOPATH=$HOME/go
 export PATH="$PATH:$HOME/bin/bin/:$HOME/.local/bin:/snap/bin:/sbin"
 export EDITOR=vim
 
+# use US_KEYBOARD in vimrc
+if test `localectl|/bin/grep "X11 Layout"|sed 's/.*: //'` = us;then
+  export US_KEYBOARD=1
+else
+  export US_KEYBOARD=0
+fi
 
-# システムごとの設定ファイル(~/.zsh_ownrc)があれば読み込む
+
+# source ~/.zsh_ownrc(Settings for each system)
 if test -f $HOME/.zsh_ownrc; then
   . $HOME/.zsh_ownrc
 fi
 
 # setopts
-#setopt IGNOREEOF #prevent logout by Ctrl-d
-setopt nonomatch #zsh: no matches found 対策
+# setopt IGNOREEOF #prevent logout by Ctrl-d
+setopt nonomatch # measures for "zsh: no matches found"
 setopt short_loops #control syntax abbreviations available
 setopt nohup #continue to run background jobs when logout
 setopt auto_cd #cd without 'cd'
@@ -47,25 +55,24 @@ setopt pushd_ignore_dups #rm dups
 # complement
 autoload -Uz compinit
 compinit -C # do not do security check
-
 autoload -Uz add-zsh-hook
 autoload -Uz terminfo
 autoload -Uz is-at-least
-
 zstyle ':completion:*:default' menu select=2 #select completion by arrow key
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' #complement uppercase letters
 
-# color settings
+# color
 autoload -Uz colors
 colors
 zstyle ':completion:*' verbose yes #coloring while completion
 # zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*:default' list-colors di=4 ex=33 '=*.cpp=35' '=*.py=34' '=*.rb=31' '=*.sh=32'
 
-#coloring less
+# coloring less
 export LESS='-R'
-test -f /usr/share/source-highlight/src-hilite-lesspipe.sh && export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s' #GNU source-highlightのインストール必須
-#coloring man
+test -f /usr/share/source-highlight/src-hilite-lesspipe.sh && export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s' # *need GNU source-highlight
+
+# coloring man
 export MANPAGER='less -R'
 man()
 {
@@ -81,19 +88,20 @@ man()
 }
 test -f ~/.dir_colors && eval `dircolors -b ~/.dir_colors`
 
-#Setting of History
+# history
 setopt share_history #share history with other terminals
 setopt histignorealldups #do not show dups
 setopt hist_ignore_space #commands which start with space will not be logged
 setopt inc_append_history #save history without waiting it finishes
+setopt extended_history #add time stamp
 HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
+HISTSIZE=99999
+SAVEHIST=99999
 
 # fzf
 test -f ~/.fzf.zsh && source ~/.fzf.zsh
 export FZF_DEFAULT_OPTS="--ansi" # option of fzf
-test -f ~/.fzf.zsh && source ~/.fzf.zsh && alias -g his="history 0|tac|fzf --ansi --multi --reverse" || alias his="history 0"
+test -f ~/.fzf.zsh && source ~/.fzf.zsh && alias -g his="history -i 0|tac|fzf --ansi --multi --reverse" || alias his="history -i 0"
 # alias gl="git log --color|fzf --ansi --select-1 --reverse --multi"} || alias his="history 0"
 
 setopt no_tify
@@ -103,32 +111,36 @@ setopt extended_glob
 cdpath=()
 
 # run tree[/ls] after cd
-if type "colorls" >/dev/null 2>&1; then
-  function chpwd()
-  {
-    if test $(ls $(pwd) -R | wc -w) -gt 10 -o "/home/taichi" = "$(pwd)"; then
-        :
-      # tree --charset=C -L 1
-    else
-      colorls --tree
-    fi
-  }
-elif type "tree" >/dev/null 2>&1; then
-  function chpwd()
-  {
-    if test $(ls $(pwd) -R | wc -w) -gt 10 -o "/home/taichi" = "$(pwd)"; then
-        :
-    else
-        tree --charset=C -L 1
-    fi
-  }
-else
-  function chpwd()
-  {
-    pwd
-    ls | sed -e 's/^/|-- /g'
-  }
-fi
+# if type "colorls" >/dev/null 2>&1; then
+#   function chpwd()
+#   {
+#     if test "/home/taichi" = "$(pwd)" -o $(ls $(pwd) -R | wc -w) -gt 10; then
+#         :
+#       # tree --charset=C -L 1
+#     else
+#       colorls --tree
+#     fi
+#   }
+# if type "tree" >/dev/null 2>&1; then
+#   function chpwd()
+#   {
+#     if test "/home/taichi" = "$(pwd)" -o $(ls $(pwd) -R | wc -w) -gt 10; then
+#         :
+#     else
+#         tree --charset=C -L 1
+#     fi
+#   }
+# else
+  # function chpwd()
+  # {
+    # pwd
+  #   if test "/home/taichi" = "$(pwd)" -o $(ls $(pwd) -R | wc -w) -gt 10; then
+  #       :
+  #   else
+  #     /bin/ls | sed -e 's/^/|-- /g'
+  #   fi
+  # }
+# fi
 
 # github cli completion
 type "gh" >/dev/null 2>&1 && eval "$(gh completion -s zsh)"
@@ -177,11 +189,7 @@ alias vt="vim ~/.dotfiles/.tmux.conf"
 alias sz="source ~/.zshrc"
 alias v3="vim ~/.dotfiles/i3-config"
 alias svim="vim -u ~/.simple_vimrc"
-
-# simplenote
-alias note='vim -c "SimplenoteList"'
-alias todo='vim -c Todo -c on'
-alias new='vim -c "SimplenoteNew"'
+alias -g mkdir="mkdir -p"
 
 # show capacity
 alias lsc='du -sh' #ls capacity
@@ -197,29 +205,23 @@ fi
 # pip3
 which pip3 >/dev/null 2>&1 && alias pip='pip3'
 
-#ls
-if type "colorls" >/dev/null 2>&1; then
-  alias -g ls="ls -FX --color=auto --color=always"
-  alias -g cls="colorls --sd"
-  alias -g l="colorls --sd -lA --report"
-  alias -g la="colorls --sd -al --report"
-  alias -g ll="colorls --sd -Al --report"
-  alias -g ld="colorls -d"
-  alias -g lf="colorls -f"
-  alias -g lsr="ls -FXR --color=auto"
-else
-  alias -g ls="ls -FX --color=auto --color=always"
-  alias -g lsr="ls -FXR --color=auto --color=always"
-  alias -g l="ls -FXSlth --color=auto --color=always"
-  alias -g la="ls -FSXlha --color=auto --color=always"
-  alias -g ll="ls -FSXlh --color=auto --color=always"
+# ls
+alias -g ls="ls -FX --color=auto --color=always"
+alias -g lsr="ls -FXR --color=auto --color=always"
+alias -g l="ls -FXSlth --color=auto --color=always"
+alias -g la="ls -FSXlha --color=auto --color=always"
+alias -g ll="ls -FSXlh --color=auto --color=always"
+
+if type "k" >/dev/null 2>&1; then #https://github.com/supercrabtree/k
+  alias -g k="k -h"
+  alias -g l="k -h"
+  alias -g la="k -ah"
 fi
-alias k="k -h"
 
 # clear
 alias clear2="echo -e '\026\033c'" # clear when cat binary file
 alias clearw3m="rm -rf ~/.w3m/cookie && touch ~/.w3m/cookie ;rm -rf ~/.w3m/history && touch ~/.w3m/history " # clear w3m logs
-alias cleartrash="rm -rf ~/.local/share/Trash/files/*" # clear trash
+alias cleartrash="rm -rf ~/.local/share/Trash/files/*" # delete trash
 alias clearconky="kill $(pgrep -f 'conky -b -c')"
 
 # colordiff
@@ -234,10 +236,10 @@ alias -g pbpaste="xsel --clipboard --output"
 # copy history to clipboard $h history-number
 function h()
 {
-  history $1 | sed -n 1P | awk '{$1=""; print}' | tr -d "\n" | sed -e 's/^[ ]*//g' | pbcopy #trで改行捨て,sedで行頭の空白削除
+  history $1 | sed -n 1P | awk '{$1=""; print}' | tr -d "\n" | sed -e 's/^[ ]*//g' | pbcopy #sed:delete first space in a line
 }
 
-#git系
+# git
 alias gs="git status -sb"
 alias ga="git add ."
 alias gp="git push"
@@ -245,12 +247,7 @@ alias gc="git commit"
 alias gd="git diff"
 alias gl='git log --pretty="medium-reverse" --graph --stat'
 
-alias -g mkdir="mkdir -p"
-
-# game
-type "pacman" >/dev/null || alias pacman="myman"
-
-#cd
+# cd
 alias -g ..="../"
 alias -g cd1="../"
 alias -g ...="../../"
@@ -258,7 +255,7 @@ alias -g cd2="../../"
 alias -g ....="../../../"
 alias -g cd3="../../../"
 
-#awk
+# awk
 alias -g a1="awk '{print \$1}'"
 alias -g a2="awk '{print \$2}'"
 alias -g a3="awk '{print \$3}'"
@@ -338,8 +335,12 @@ precmd()
 }
 
 
-#Return string after coloring
-#Usage
+##########################################################
+# Functions
+
+
+# Return string after coloring
+# Usage
 #    $color cyan say hello
 #    $echo hello world|color blue
 function color() {
@@ -355,7 +356,7 @@ function color() {
     *) echo -e "\033[0m$*\033[m";;
   esac
 }
-# completion
+# completion(for tab)
 _color()
 {
   _values \
@@ -372,6 +373,7 @@ _color()
 compdef _color color
 
 
+# dotfiles
 function dot()
 {
   case "$1" in
@@ -415,7 +417,7 @@ _dot()
 compdef _dot dot
 
 
-#$newsh new_shell_script ==> {touch new_shell_script.sh; chmod +x $_; vim $_}
+# $newsh new_shell_script ==> {touch new_shell_script.sh; chmod +x $_; vim $_}
 function newsh()
 {
   if test "$(echo "$1" | rev | cut -c 1-3)" = "hs."; then
@@ -429,7 +431,7 @@ function newsh()
 }
 
 
-#spin [str]
+# $spin [str]
 function spin()
 {
   trap 'echo;return' 2
@@ -442,7 +444,7 @@ function spin()
   done
 }
 
-#dots [str]
+# $dots [str]
 function dots()
 {
   trap 'echo;return' 2
@@ -453,7 +455,7 @@ function dots()
   done
 }
 
-#change volume
+# change volume[%]
 function volume()
 {
   amixer -c0 sset Headphone $1%,$1% unmute
@@ -461,22 +463,30 @@ function volume()
   amixer -c0 sset Master $1%,$1% unmute
 }
 
-#calculate
+# calculate
 function calc()
 {
   echo "$*" | bc -l
 }
 
-#disable r(remove) option
+# disable r(remove) option of crontab for safety
 function crontab()
 {
   test "$1" = "-r" -o "$1" = "--remove" && return 1 || crontab "$@"
 }
 
-#youtube downloader
-#Audio:  $ydl URL
-#Video:  $ydl -v URL
-#OPTION P shift??? case??
+# update
+function up() {
+  if test `which apt`;then
+    sudo apt update && sudo apt -y autoremove && sudo apt -y upgrade && pip install --upgrade pip && pip install --upgrade youtube-dl
+  else
+    up $@
+  fi
+}
+
+# Youtube video downloader
+# Audio:  $ydl URL
+# Video:  $ydl -v URL
 function ydl()
 {
   local PLAYLIST_FLAG=
@@ -504,7 +514,7 @@ function ydl()
   fi
 }
 
-# calは元号入力に対応させた関数(第1引数は年号)
+# cal which you can use Japanese era
 function cal()
 {
   local YEAR=$(echo $1 | awk '{print substr($0,2)}')
@@ -531,15 +541,6 @@ function cal()
 
   color red $K
   /usr/bin/cal $SEIREKI $OTHER
-}
-
-function what()
-{
-  if test -f "$1"; then
-    head "$1" | /bin/grep -m 1 '#@' | sed 's/.*)//g'
-  else
-    return 1
-  fi
 }
 
 # search $1 by w3m
@@ -574,19 +575,18 @@ function whats()
   esac
 }
 
-#第1引数のコマンドが存在するかどうかを確認
-#Check if command($1) is exist
-#Exit status
-# 0:exist, 1:not exist, 2:$1 is empty
+# Check if the command($1) is exist
+# Exit status
+#  0:exist, 1:not exist, 2:$1 is empty
 function has(){
   test -z "$1" && return 2
   type "$1" >/dev/null 2>&1
   return $?
 }
 
-#Ask y/n by printing $1(default: "yes or no? [y/n]")
-#Return
-# 0:Yes, 1:No
+# Ask y/n by printing $1(default: "yes or no? [y/n]")
+# Return
+#  0:Yes, 1:No
 function ask_ok()
 {
   local QUESTION=${1:-"yes or no? [y/n] "}
@@ -604,6 +604,10 @@ function ask_ok()
     esac
   done
 }
+
+
+##########################################################
+# Final Settings
 
 # print distribution name
 if test -f /etc/slackware-version; then
