@@ -23,7 +23,7 @@ export GOOS=linux
 export GOARCH=amd64
 export GOPATH=$HOME/go
 
-export PATH="$PATH:$HOME/bin/bin/:$HOME/.local/bin:/snap/bin:/sbin"
+export PATH="$PATH:$HOME/bin/bin/:$HOME/.local/bin:/snap/bin:/sbin:$GOPATH/bin"
 export EDITOR=vim
 
 # use US_KEYBOARD in vimrc
@@ -190,6 +190,7 @@ alias sz="source ~/.zshrc"
 alias v3="vim ~/.dotfiles/i3-config"
 alias svim="vim -u ~/.simple_vimrc"
 alias -g mkdir="mkdir -p"
+which ghq >/dev/null 2>&1 && alias g='cd $(ghq root)/$(ghq list | fzf)' #ghq
 
 # show capacity
 alias lsc='du -sh' #ls capacity
@@ -270,6 +271,10 @@ alias -g a10="awk '{print \$10}'"
 # alias setting by suffix
 alias -s py=python3
 which mpv >/dev/null 2>&1 && alias -s mp3=mpv
+
+# https://github.com/nvbn/thefuck
+# pip install thefuck
+eval $(thefuck --alias)
 
 # grep
 alias -g grep='grep --color=always'
@@ -503,8 +508,7 @@ function ydl()
 
   if type "youtube-dl" >/dev/null 2>&1; then
     if test "$VIDEO_FLAG" = "TRUE";then
-        shift
-        youtube-dl -i --quiet --merge-output-format mp4 -f 'bestvideo+bestaudio[ext=m4a]' -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
+      youtube-dl -i --quiet --merge-output-format mp4 -f 'bestvideo+bestaudio[ext=m4a]' -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
     else
       youtube-dl -i --quiet --extract-audio --audio-format flac --audio-quality 0 -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
     fi

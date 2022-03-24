@@ -34,7 +34,7 @@ test -f $HOME/.zsh_ownrc || cat <<END >>$HOME/.zsh_ownrc
 END
 
 #mkdirs
-mkdir -p $HOME/src
+mkdir -p $HOME/src/github.com
 mkdir -p $HOME/bin
 mkdir -p $HOME/tmp
 mkdir -p $HOME/go
@@ -65,7 +65,7 @@ echo "Downloading vim-plug..."
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim && echo 'done'
 
 #z.sh
-git clone https://github.com/rupa/z.git $HOME/src/z
+# git clone https://github.com/rupa/z.git $HOME/src/z
 
 #zinit
 echo "Downloading zinit..."
@@ -100,7 +100,7 @@ git config --global commit.template ~/.commit_template
 
 
 #DL vim
-[ -f ~/src/vim ] || git clone https://github.com/vim/vim ~/src/vim
+[ -f ~/src/vim ] || git clone https://github.com/vim/vim ~/src/github.com/vim/vim
 #vim configure option
 # ./configure --prefix=/usr/local  --with-features=huge  --enable-multibyte  --enable-perlinterp  --enable-terminal  --enable-python3interp  --enable-rubyinterp  --enable-luainterp  --with-luajit  --enable-fail-if-missing --enable-gui=gtk2
 

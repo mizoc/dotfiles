@@ -1,14 +1,10 @@
 bs4
-matplotlib
 numpy
 opencv-python
 pandas
 Pillow
 pyfiglet
-pygame
-pytube
 requests
-scipy
 setuptools
 tqdm
 youtube-dl
