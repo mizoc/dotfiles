@@ -9,3 +9,6 @@ setuptools
 tqdm
 youtube-dl
 eyeD3
+thefuck
+ranger-fm
+black

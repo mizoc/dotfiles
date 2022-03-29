@@ -12,7 +12,7 @@
 fpath=(/usr/share/zsh/functions $fpath)
 
 # Environment variable
-export LC_CTYPE="ja_JP.UTF-8"
+# export LC_CTYPE="ja_JP.UTF-8"
 export colors
 export TERM="xterm-256color"
 # export LANG=ja_JP.UTF-8
@@ -200,7 +200,7 @@ alias du='du -h'   #use easy-to-understand unit
 if test -f $HOME/go/bin/shfmt;then
   alias shfmt='$HOME/go/bin/shfmt -i 2 -ci -bn -fn -s' # add 'w' option to overwrite
 else
-  go get -u github.com/mvdan/sh/cmd/shfmt
+  go install github.com/mvdan/sh/cmd/shfmt@latest
 fi
 
 # pip3
@@ -477,7 +477,11 @@ function calc()
 # disable r(remove) option of crontab for safety
 function crontab()
 {
-  test "$1" = "-r" -o "$1" = "--remove" && return 1 || crontab "$@"
+  if test "$1" = "-r" -o "$1" = "--remove";then
+   return 1
+ else;
+   /usr/bin/crontab "$@"
+  fi
 }
 
 # update
@@ -633,25 +637,25 @@ fi
 printf "\033[31m\033[1m\033[4m%s\033[m\n" "$(zsh --version | awk '{$3=""; print}' | tr -d " ")@$(echo $distro | tr -d " ")"
 
 # Plugin (zinit)
-if [[ ! -f $HOME/.zinit/bin/zinit.zsh ]]; then
-  print -P "%F{33}▓▒░ %F{220}Installing %F{33}DHARMA%F{220} Initiative Plugin Manager (%F{33}zdharma/zinit%F{220})…%f"
-  command mkdir -p "$HOME/.zinit" && command chmod g-rwX "$HOME/.zinit"
-  command git clone https://github.com/zdharma/zinit "$HOME/.zinit/bin" \
-    && print -P "%F{33}▓▒░ %F{34}Installation successful.%f%b" \
-    || print -P "%F{160}▓▒░ The clone has failed.%f%b"
-fi
+# if [[ ! -f $HOME/.local/share/zinit/zinit.zsh ]]; then
+#   print -P "%F{33}▓▒░ %F{220}Installing %F{33}DHARMA%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
+#   command mkdir -p "$HOME/.zinit" && command chmod g-rwX "$HOME/.zinit"
+#   command git clone https://github.com/zdharma-continuum/zinit "$HOME/.zinit/bin" \
+#     && print -P "%F{33}▓▒░ %F{34}Installation successful.%f%b" \
+#     || print -P "%F{160}▓▒░ The clone has failed.%f%b"
+# fi
 
-source "$HOME/.zinit/bin/zinit.zsh"
+source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
 autoload -Uz _zinit
 (( ${+_comps} )) && _comps[zinit]=_zinit
 
 # Load a few important annexes, without Turbo
 # (this is currently required for annexes)
 zinit light-mode for \
-  zinit-zsh/z-a-rust \
-  zinit-zsh/z-a-as-monitor \
-  zinit-zsh/z-a-patch-dl \
-  zinit-zsh/z-a-bin-gem-node
+  zdharma-continuum/z-a-rust \
+  zdharma-continuum/z-a-as-monitor \
+  zdharma-continuum/z-a-patch-dl \
+  zdharma-continuum/z-a-bin-gem-node
 
 zinit load mollifier/cd-gitroot #cd
 zinit load zsh-users/zsh-syntax-highlighting #highlight
@@ -670,3 +674,12 @@ zinit load supercrabtree/k
 
 # measurement of startup speed
 which zprof >/dev/null 2>&1 || return 0 && zprof | less
+
+# Load a few important annexes, without Turbo
+# (this is currently required for annexes)
+zinit light-mode for \
+    zdharma-continuum/zinit-annex-as-monitor \
+    zdharma-continuum/zinit-annex-bin-gem-node \
+    zdharma-continuum/zinit-annex-patch-dl \
+    zdharma-continuum/zinit-annex-rust
+

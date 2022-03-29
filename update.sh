@@ -8,7 +8,7 @@ export LC_ALL=C
 cd $(dirname $0)
 path=$(pwd)
 
-if test ! $(hostname) = 'mizoc-debian'; then
+if test ! $(hostname) = 'Debian11'; then
   echo Downloading new version...
   git fetch origin master
   git reset --hard origin/master

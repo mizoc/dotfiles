@@ -135,7 +135,8 @@ Plug 'tacahiroy/ctrlp-funky'
 Plug 'suy/vim-ctrlp-commandline'
 
 "complete
-Plug 'shougo/neocomplete.vim'
+Plug 'shougo/ddc.vim'
+Plug 'vim-denops/denops.vim'
 
 "snippet
 Plug 'SirVer/ultisnips'
@@ -181,7 +182,7 @@ set hidden
 set showmatch
 "保存用文字コード
 set fileencoding=utf-8
-set fileencodings=ucs-boms,utf-8,euc-jp,cp932 " 読み込み時の文字コードの自動判別. 左側が優先される
+set fileencodings=utf-8,ucs-boms,euc-jp,cp932 " 読み込み時の文字コードの自動判別. 左側が優先される
 set fileformats=unix,dos,mac " 改行コードの自動判別. 左側が優先される
 set ambiwidth=double " □や○文字が崩れる問題を解決
 
