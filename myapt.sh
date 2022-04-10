@@ -52,6 +52,8 @@ sudo apt install -y qemu
 sudo apt install -y qemu-kvm
 sudo apt install -y libvirt0 libvirt-bin virt-manager libguestfs-tools
 sudo apt install -y ghex
+sudo apt install -y bsdmainutils
+sudo apt install -y moreutils
 sudo apt install -y nasm
 sudo apt install -y xvfb
 sudo apt install -y vim-python

@@ -14,7 +14,7 @@
   [[default]]
     background_darkness = 0.87
     cursor_color = "#aaaaaa"
-    font = RobotoMono Nerd Font Bold Italic 11
+    font = RobotoMono Nerd Font Mono Bold 11
     foreground_color = "#ffffff"
     show_titlebar = False
     scrollbar_position = hidden
