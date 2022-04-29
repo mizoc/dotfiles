@@ -26,6 +26,12 @@ export GOPATH=$HOME/go
 export PATH="$PATH:$HOME/bin/bin/:$HOME/.local/bin:/snap/bin:/sbin:$GOPATH/bin"
 export EDITOR=vim
 
+# TEX Live
+# export /usr/local/texlive/2022/texmf-dist/doc/man to MANPATH.
+# Add /usr/local/texlive/2022/texmf-dist/doc/info to INFOPATH.
+export PATH="$PATH:/usr/local/texlive/2022/bin/x86_64-linux"
+
+
 # use US_KEYBOARD in vimrc
 if test `localectl|/bin/grep "X11 Layout"|sed 's/.*: //'` = us;then
   export US_KEYBOARD=1
@@ -278,6 +284,11 @@ eval $(thefuck --alias)
 
 # grep
 alias -g grep='grep --color=always'
+
+# Latex compile to PDF
+function aaaaa(){
+  ptex2pdf -l "$1" && latexmk -c
+}
 
 # show git status for prompt
 function prompt-git-current-branch()
