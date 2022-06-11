@@ -1,6 +1,5 @@
 bs4
 numpy
-opencv-python
 pandas
 Pillow
 pyfiglet
@@ -12,3 +11,4 @@ eyeD3
 thefuck
 ranger-fm
 black
+neovim

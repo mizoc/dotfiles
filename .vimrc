@@ -1,44 +1,20 @@
+" The vimrc of mizoc
 " Author:mizoc
 " Repository:https://github.com/mizoc/dotfiles
 " License:MIT
-"                                         ____             _
-"  _   __(_)___ ___  __________    ____  / __/  ____ ___  (_)___  ____  _____
-" | | / / / __ `__ \/ ___/ ___/   / __ \/ /_   / __ `__ \/ /_  / / __ \/ ___/
-" | |/ / / / / / / / /  / /__    / /_/ / __/  / / / / / / / / /_/ /_/ / /__
-" |___/_/_/ /_/ /_/_/   \___/    \____/_/    /_/ /_/ /_/_/ /___/\____/\___/
 "
 "---------------Setting of Plugin--------------------
 call plug#begin('~/.vim/plugged')
-"simplenote
-Plug 'simplenote-vim/simplenote.vim'
-
-"c++ complement
-" Plug 'justmao945/vim-clang'
-" Plug 'vim-jp/cpp-vim'
-
 " insert html close tag automatically
 Plug 'alvan/vim-closetag'
 
 "python formatter
-Plug 'psf/black', { 'branch': 'stable' }
-Plug 'fisadev/vim-isort'
-
-"python docstring
-Plug 'heavenshell/vim-pydocstring', { 'do': 'make install' }
-
-"cal
-Plug 'itchyny/calendar.vim'
-
-"golang
-" Plug 'fatih/vim-go'
+Plug 'psf/black'
 
 "font(icon)
 Plug 'ryanoasis/vim-devicons'
 
-"show relative number
-" Plug 'vim-scripts/RltvNmbr.vim'
-
-"show space
+"highlight space
 Plug 'ntpeters/vim-better-whitespace'
 
 "minimap
@@ -55,16 +31,13 @@ Plug 'gabrielelana/vim-markdown'
 "tab complement
 Plug 'ervandew/supertab'
 
-"zen
-Plug 'junegunn/goyo.vim'
-
 ":ansiEsc for showing ANSI color
 Plug 'vim-scripts/AnsiEsc.vim'
 
 "automatically insert 'end' of ruby
 Plug 'tpope/vim-endwise'
 
-"enable repeat
+"enable dot repeat
 Plug 'tpope/vim-repeat'
 
 "show preview of substitute
@@ -75,9 +48,6 @@ Plug 'scrooloose/nerdtree'
 
 "correct literary mistakes
 Plug 'w0rp/ale'
-
-"w3m on vim
-Plug 'yuratomo/w3m.vim'
 
 "table
 Plug 'dhruvasagar/vim-table-mode'
@@ -91,19 +61,21 @@ Plug 'tpope/vim-fugitive'
 "translate
 Plug 'skanehira/translate.vim'
 
-"useful
-Plug 'Shougo/Unite.vim'
+"surround
 Plug 'tpope/vim-surround'
-Plug 'vim-scripts/YankRing.vim'
 
-"undo
-Plug 'dsummersl/gundo.vim'
+"yank
+Plug 'vim-scripts/YankRing.vim'
 
 "show func,class name
 Plug 'Shougo/unite-outline'
 
 "run
 Plug 'thinca/vim-quickrun'
+
+"Complete
+let g:plug_timeout = 300 "It takes a while to compile YouCompleteMe
+Plug 'ycm-core/YouCompleteMe', {'do': './install.py'} "Need cmake, llvm
 
 "autocomplete parenthesis
 Plug 'kana/vim-smartinput'
@@ -129,14 +101,16 @@ Plug 'ryanoasis/vim-devicons'
 "python
 Plug 'davidhalter/jedi-vim'
 
+"useful vim cmd mapping
+Plug 'tpope/vim-unimpaired'
+
 "selector  Ctrl-p
 Plug 'ctrlpvim/ctrlp.vim'
 Plug 'tacahiroy/ctrlp-funky'
 Plug 'suy/vim-ctrlp-commandline'
 
-"complete
-Plug 'shougo/ddc.vim'
-Plug 'vim-denops/denops.vim'
+Plug 'hrsh7th/vim-vsnip'
+Plug 'hrsh7th/vim-vsnip-integ'
 
 "snippet
 Plug 'SirVer/ultisnips'
@@ -149,126 +123,76 @@ Plug 'mattn/vim-sonictemplate'
 Plug 'flazz/vim-colorschemes'
 Plug 'ujihisa/unite-colorscheme'
 
-"ruby
-Plug 'vim-ruby/vim-ruby'
-
 call plug#end()
 
-"viとの互換性を無効にする(INSERT中にカーソルキーが有効になる)
-set nocompatible
-"backspaceで削除できるものを指定する
-" indent  : 行頭の空白
-" eol     : 改行
-" start   : 挿入モード開始位置より手前の文字
-set backspace=indent,eol,start
 set fenc=utf-8
 set encoding=utf-8
 scriptencoding utf-8
-" バックアップファイルを作らない
-set nobackup
-" スワップファイルを作らない
-set noswapfile
-" 編集中のファイルが変更されたら自動で読み直す
-set autoread
-" バッファが編集中でもその他のファイルを開けるように
-set hidden
-" 入力中のコマンドをステータスに表示する
-set showcmd
-"改行後の自動コメントアウト無効
-set formatoptions-=ro
-"バッファを閉じない（undo履歴残すため）
-set hidden
-"対応するカッコをハイライト
-set showmatch
-"保存用文字コード
-set fileencoding=utf-8
-set fileencodings=utf-8,ucs-boms,euc-jp,cp932 " 読み込み時の文字コードの自動判別. 左側が優先される
-set fileformats=unix,dos,mac " 改行コードの自動判別. 左側が優先される
+set fileencodings=utf-8,ucs-boms,euc-jp,cp932 "Left side has priority
+set fileformats=unix,dos,mac "Left side has priority
 set ambiwidth=double " □や○文字が崩れる問題を解決
-
-" 見た目系
-" テーマの設定
-syntax enable
+set nocompatible "Disable compatibility with vi (enable arrow keys in insert mode)
+set backspace=indent,eol,start "Can delete '^ ', '\n', and normal use
+set nobackup
+set noswapfile
+set autoread "automatically reload the file when changed by other process
+set hidden "Can open other files when editing the buffer
+set showcmd "Show command in status bar
+set formatoptions-=ro "Disable comment out after pressing enter
+set hidden "Do not close buffer so that the history of undo is restored"
+set showmatch "Highlight the pair of signs"
+syntax enable "Enable theme
 " colorscheme molokai
 colorscheme badwolf
-"行番号を表示
 set number
-"相対的な行表示
 set relativenumber
-" 現在の行を強調表示
-set cursorline
-" 現在の行を強調表示（縦）
-" set cursorcolumn
-" 行末の1文字先までカーソルを移動できるように
-set virtualedit=onemore
-" インデントはスマートインデント
+set cursorline "Stress current horizontal line
+" set cursorcolumn "Stress current vertical line
+" set virtualedit=onemore "Can move cursor one char after the last char in a line.
 set smartindent
-" ビープ音を可視化
-set visualbell
-" 括弧入力時の対応する括弧を表示
-set showmatch
-" ステータスラインを常に表示
-set laststatus=2
+set visualbell "Visualize the beep
+set laststatus=2 "Always show status line
 " 折り返し時に表示行単位での移動できるようにする
 nnoremap j gj
 nnoremap k gk
-
-" Tab系
-" 不可視文字を可視化(タブが「▸-」と表示される)
-set list listchars=tab:\▸\-
-" Tab文字を半角スペースにする
-set expandtab
-" 行頭以外のTab文字の表示幅（スペースいくつ分）
+set list listchars=tab:\▸\- "Express tab as ▸-
+set expandtab "Change tab as space
 set tabstop=2
-" 行頭でのTab文字の表示幅
 set shiftwidth=2
+"Complete commands by tab key
+set wildmenu
+set wildmode=full
+set history=1000
+set ignorecase "Ignore cases when the query is lower case
+set smartcase "Distinct cases when the query is upper case
+set incsearch "Hit sequentially
+set wrapscan "Scan not only below but above
+set hlsearch "Highlight result of search
+set foldmethod=indent "Fold by indent (za, zR, zM...)
+autocmd BufRead * normal zR
 
 autocmd BufEnter *.rb,*.py set tabstop=4
 autocmd BufEnter *.py,*.rb set tabstop=4
 " autocmd BufEnter *.sh,*.go,*.cpp,*.c set shiftwidth=2
 " autocmd BufEnter *.sh,*.go,*.cpp,*.c set shiftwidth=2
 autocmd BufEnter *.cpp,*.c set cindent
-" autocmd BufEnter *.rb set noexpandtab "tabをスペースにしたくない場合
 " autocmd BufEnter *.cpp,*.c ClangCompleteInit
 
 "Python
 autocmd BufEnter *.py setlocal smarttab
-"Setting of python formatters(black, isort)
+"Setting of python formatters(black)
 let g:vim_isort_map=''
 let g:black_linelength=150
 let g:vim_isort_python_version = 'python3'
 autocmd BufWritePre *.py execute ':Black'
-" autocmd BufWritePre *.py execute ':Isort'
 
-"Setting of pydocstring
-let g:pydocstring_formatter='google'
-
-"eコマンドなどのtab補完
-set wildmenu
-set wildmode=full
-set history=1000 "保存コマンド履歴数
-
-" 検索系
-" 検索文字列が小文字の場合は大文字小文字を区別なく検索しない
-set ignorecase
-" 検索文字列に大文字が含まれている場合は区別して検索する
-set smartcase
-" 検索文字列入力時に順次対象文字列にヒットさせる
-set incsearch
-" 検索時に最後まで行ったら最初に戻る
-set wrapscan
-" 検索語をハイライト表示
-set hlsearch
-" ESC連打でハイライト解除
-nmap <Esc><Esc> :nohlsearch<CR><Esc>
-
-" insert modeで素早くjjと入力した場合はESCとみなす
+nnoremap <Esc><Esc> :nohlsearch<CR><Esc> "Disable highlight by pressing Esc twice
 inoremap jj <Esc>
 
 "f4でruby実行
 nmap <F4> :!ruby %
 "f5でpython3実行
-nmap <F5> :!python3 %
+nmap <f5> :!python3 %
 "f6でcpp実行
 nmap <F6> :!g++ % && ./a.out
 "f7でgolang実行
@@ -276,9 +200,7 @@ nmap <F7> :!go run %
 "f10でsource
 nmap <F10> :source %
 
-"クリップボードの設定
-set clipboard=unnamed,autoselect
-
+set clipboard=unnamed,unnamedplus,autoselect "Sync clipboard with the system
 "spell check
 set spell
 set spelllang=en,cjk
@@ -287,20 +209,19 @@ hi SpellBad cterm=underline
 hi clear SpellCap
 hi SpellCap cterm=underline,bold
 
-"US keyboardのときでも'(jpの:)でコロンを打てるようにする
-if $US_KEYBOARD == 1
+if $US_KEYBOARD == 1 "In normal/visual mode of US keyboard, change : to '
   nnoremap ' :
   nnoremap : '
   vnoremap ' :
   vnoremap : '
 endif
 
-"show relative number
-" autocmd BufEnter * RltvNmbr
-
-"GUNDOの設定
+" enable undo over sessions.
 set undofile
-set undodir=~/.vim/undo
+if !isdirectory(expand("$HOME/.vim/undodir"))
+  call mkdir(expand("$HOME/.vim/undodir"), "p")
+endif
+set undodir=$HOME/.vim/undodir
 
 "----------------Setting of Ctrlp------------------------------------------
 let g:ctrlp_match_window = 'order:ttb,min:20,max:20,results:100' " マッチウインドウの設定. 「下部に表示, 大きさ20行で固定, 検索結果100件」
@@ -435,15 +356,6 @@ let g:airline_symbols.branch = ''
 let g:airline_symbols.readonly = ''
 let g:airline_symbols.linenr = ''
 
-"" old vim-powerline symbols
-" let g:airline_left_sep = '⮀'
-" let g:airline_left_alt_sep = '⮁'
-"let g:airline_right_sep = '⮂'
-"let g:airline_right_alt_sep = '⮃'
-" let g:airline_symbols.branch = '⭠'
-" let g:airline_symbols.readonly = '⭤'
-" let g:airline_symbols.linenr = '⭡'
-"
 " -------------------Setting of Nerdtree---------------------
 " " gitアイコン設定
 " let g:NERDTreeIndicatorMapCustom = {
@@ -492,11 +404,11 @@ call NERDTreeHighlightFile('c',     'green',     'none', 'red',     '#151515')
 call NERDTreeHighlightFile('js',     'Red',     'none', '#ffa500', '#151515')
 call NERDTreeHighlightFile('sh',    'red', 'none', '#ff00ff', '#151515')
 
-"tabで補完
+"complete by tab
 let g:SuperTabContextDefaultCompletionType = "context"
 let g:SuperTabDefaultCompletionType = "<c-n>"
 let g:jedi#completions_command = "<c-n>"
-"
+
 "Settings of braceless
 autocmd FileType python BracelessEnable +indent +fold "+highlight-cc
 
@@ -516,15 +428,16 @@ let g:sonictemplate_vim_template_dir = [
             \]
 
 "setting of ultisnips
-let g:UltiSnipsExpandTrigger='<c- >'
+let g:UltiSnipsExpandTrigger="<tab>"
 let g:UltiSnipsJumpForwardTrigger="<c-n>"
 let g:UltiSnipsJumpBackwardTrigger="<c-p>"
-let g:ulti_expand_or_jump_res = 0 "enterでスニペット展開
-function! Ulti_ExpandOrJump_and_getRes()
-    call UltiSnips#ExpandSnippetOrJump()
-    return g:ulti_expand_or_jump_res
-endfunction
-inoremap <CR> <C-R>=(Ulti_ExpandOrJump_and_getRes() > 0)?"":"\n"<CR>
+let g:UltiSnipsSnippetDirectories=[$HOME.'/.vim/UltiSnips', $HOME.'/src/github.com/honza/vim-snippets/UltiSnips']
+" let g:ulti_expand_or_jump_res = 0 "enterでスニペット展開
+" function! Ulti_ExpandOrJump_and_getRes()
+"     call UltiSnips#ExpandSnippetOrJump()
+"     return g:ulti_expand_or_jump_res
+" endfunction
+" inoremap <CR> <C-R>=(Ulti_ExpandOrJump_and_getRes() > 0)?"":"\n"<CR>
 
 "setting of clang
 let g:clang_c_option = '-std=c11'
@@ -569,8 +482,7 @@ let g:closetag_regions = {
 let g:closetag_shortcut = '>'
 let g:closetag_close_shortcut = '<leader>>'
 
-"key bindings
-" setting of leader
+"Leader
 let mapleader="\<Space>"
 "leader-sでプレビュー置換の起動
 nnoremap <leader>s :OverCommandLine<CR>:%s/
@@ -586,18 +498,18 @@ nnoremap <leader>q :q<cr>
 nnoremap <leader>j <C-w><C-w>
 "leader-hでコマンド履歴起動
 nnoremap <leader>h :CtrlPCommandLine<cr>
-"leader-pでpaste mode
-nnoremap <leader>p :set paste<cr>
-nnoremap <leader>pp :set nopaste<cr>
+" Paste mode toggle by leader-p  # This is no longer necessary because of new feature, bracketed paste mode after vim8.0
+" nnoremap <leader>p :set paste<cr>
+" nnoremap <leader>pp :set nopaste<cr>
 "leader-oでsplit
 nnoremap <leader>o :split<cr>
 "leader-oでvs
 nnoremap <leader>e :vsplit<cr>
 "leader-a+hjklでpain間の移動
-nnoremap <leader>aj <C-w>j
-nnoremap <leader>ah <C-w>h
-nnoremap <leader>ak <C-w>k
-nnoremap <leader>al <C-w>l
+noremap <c-h> <C-w><c-h>
+noremap <c-j> <C-w><c-j>
+noremap <c-k> <C-w><c-k>
+noremap <c-l> <C-w><c-l>
 
 "setting of vim-fugitive
 nnoremap <leader>gs :tab sp<CR>:Gstatus<CR>:only<CR>

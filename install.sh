@@ -108,6 +108,11 @@ git config --global commit.template ~/.commit_template
 which amixer >/dev/null 2>&1 && amixer -c 0 sset "Auto-Mute Mode" Disabled
 which alsactl >/dev/null 2>&1 && sudo alsactl store
 
+#neovim link setting files with vim
+mkdir -p $HOME/.config
+ln -s $HOME/.vim $HOME/.config/nvim
+ln -s $HOME/.vimrc $HOME/.config/nvim/init.vim
+
 #Last msg
 echo OK, installed.
 echo Checking pkgs...

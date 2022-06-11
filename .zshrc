@@ -107,7 +107,7 @@ SAVEHIST=99999
 # fzf
 test -f ~/.fzf.zsh && source ~/.fzf.zsh
 export FZF_DEFAULT_OPTS="--ansi" # option of fzf
-test -f ~/.fzf.zsh && source ~/.fzf.zsh && alias -g his="history -i 0|tac|fzf --ansi --multi --reverse" || alias his="history -i 0"
+which fzf >/dev/null 2>&1 && alias -g his="history -i 0|tac|fzf --ansi --multi --reverse" || alias his="history -i 0"
 # alias gl="git log --color|fzf --ansi --select-1 --reverse --multi"} || alias his="history 0"
 
 setopt no_tify
@@ -171,7 +171,7 @@ fi
 
 # Ctrl-space for accept autosuggestions
 zle -N autosuggest-accept
-bindkey '^ ' autosuggest-accept
+bindkey '^O' autosuggest-accept
 
 # select menu by hjkl
 zstyle ':completion:*' menu select
@@ -675,9 +675,9 @@ zinit load zsh-users/zsh-autosuggestions
 zinit load zsh-users/zsh-completions
 zinit load chrissicool/zsh-256color
 # filter
-zinit load peco/peco
-zinit load junegunn/fzf-bin
-zinit load junegunn/fzf
+# zinit load peco/peco
+# zinit load junegunn/fzf-bin
+# zinit load junegunn/fzf
 #emoji
 zinit load b4b4r07/emoji-cli
 #ls with git information
