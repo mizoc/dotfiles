@@ -8,6 +8,9 @@ call plug#begin('~/.vim/plugged')
 " insert html close tag automatically
 Plug 'alvan/vim-closetag'
 
+"tag
+" Plug 'ludovicchabant/vim-gutentags'
+
 "python formatter
 Plug 'psf/black'
 
@@ -73,6 +76,10 @@ Plug 'Shougo/unite-outline'
 "run
 Plug 'thinca/vim-quickrun'
 
+"snippet
+Plug 'SirVer/ultisnips'
+Plug 'honza/vim-snippets'
+
 "Complete
 let g:plug_timeout = 300 "It takes a while to compile YouCompleteMe
 Plug 'ycm-core/YouCompleteMe', {'do': './install.py'} "Need cmake, llvm
@@ -111,10 +118,6 @@ Plug 'suy/vim-ctrlp-commandline'
 
 Plug 'hrsh7th/vim-vsnip'
 Plug 'hrsh7th/vim-vsnip-integ'
-
-"snippet
-Plug 'SirVer/ultisnips'
-Plug 'honza/vim-snippets'
 
 "template :template main
 Plug 'mattn/vim-sonictemplate'
@@ -186,8 +189,9 @@ let g:black_linelength=150
 let g:vim_isort_python_version = 'python3'
 autocmd BufWritePre *.py execute ':Black'
 
-nnoremap <Esc><Esc> :nohlsearch<CR><Esc> "Disable highlight by pressing Esc twice
 inoremap jj <Esc>
+"Disable highlight by pressing Esc twice
+nnoremap <Esc><Esc> :nohlsearch<CR><Esc>
 
 "f4でruby実行
 nmap <F4> :!ruby %
@@ -246,6 +250,18 @@ let g:DoxygenToolkit_blockHeader="----------------------------------------------
 let g:DoxygenToolkit_blockFooter="----------------------------------------------------------------------------"
 let g:DoxygenToolkit_authorName="mizoc"
 let g:DoxygenToolkit_licenseTag="MIT"
+
+"setting of ultisnips
+let g:UltiSnipsExpandTrigger="<cr>"
+let g:UltiSnipsJumpForwardTrigger="<c-n>"
+let g:UltiSnipsJumpBackwardTrigger="<c-p>"
+let g:UltiSnipsSnippetDirectories=[$HOME.'/.vim/UltiSnips', $HOME.'/src/github.com/honza/vim-snippets/UltiSnips']
+" let g:ulti_expand_or_jump_res = 0 "enterでスニペット展開
+" function! Ulti_ExpandOrJump_and_getRes()
+"     call UltiSnips#ExpandSnippetOrJump()
+"     return g:ulti_expand_or_jump_res
+" endfunction
+" inoremap <CR> <C-R>=(Ulti_ExpandOrJump_and_getRes() > 0)?"":"\n"<CR>
 
 "-------------------neocompleteの設定-----------------
 let g:neocomplete#enable_at_startup = 1 "起動時に有効化
@@ -426,18 +442,6 @@ let g:indent_guides_guide_size = 1
 let g:sonictemplate_vim_template_dir = [
             \ '~/.dotfiles/template'
             \]
-
-"setting of ultisnips
-let g:UltiSnipsExpandTrigger="<tab>"
-let g:UltiSnipsJumpForwardTrigger="<c-n>"
-let g:UltiSnipsJumpBackwardTrigger="<c-p>"
-let g:UltiSnipsSnippetDirectories=[$HOME.'/.vim/UltiSnips', $HOME.'/src/github.com/honza/vim-snippets/UltiSnips']
-" let g:ulti_expand_or_jump_res = 0 "enterでスニペット展開
-" function! Ulti_ExpandOrJump_and_getRes()
-"     call UltiSnips#ExpandSnippetOrJump()
-"     return g:ulti_expand_or_jump_res
-" endfunction
-" inoremap <CR> <C-R>=(Ulti_ExpandOrJump_and_getRes() > 0)?"":"\n"<CR>
 
 "setting of clang
 let g:clang_c_option = '-std=c11'
