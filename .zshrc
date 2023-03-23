@@ -283,7 +283,7 @@ which mpv >/dev/null 2>&1 && alias -s mp3=mpv
 eval $(thefuck --alias)
 
 # grep
-alias -g grep='grep --color=always'
+alias grep='grep --color=always'
 
 # Latex compile to PDF
 function aaaaa(){
@@ -498,7 +498,7 @@ function crontab()
 # update
 function up() {
   if test `which apt`;then
-    sudo apt update && sudo apt -y autoremove && sudo apt -y upgrade && pip install --upgrade pip && pip install --upgrade youtube-dl
+    sudo apt update && sudo apt -y autoremove && sudo apt -y upgrade && pip install --upgrade pip && pip install --upgrade yt-dlp
   else
     up $@
   fi
@@ -507,6 +507,7 @@ function up() {
 # Youtube video downloader
 # Audio:  $ydl URL
 # Video:  $ydl -v URL
+# 2023 Mar. youtube-dl=>yt-dlp
 function ydl()
 {
   local PLAYLIST_FLAG=
@@ -519,13 +520,14 @@ function ydl()
       v) VIDEO_FLAG=TRUE;;
     esac
   done
-  shift `expr $OPTIND - 1`
 
-  if type "youtube-dl" >/dev/null 2>&1; then
+  if type "yt-dlp" >/dev/null 2>&1; then
     if test "$VIDEO_FLAG" = "TRUE";then
-      youtube-dl -i --quiet --merge-output-format mp4 -f 'bestvideo+bestaudio[ext=m4a]' -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
+      # youtube-dl -i --quiet --merge-output-format mp4 -f 'bestvideo+bestaudio[ext=m4a]' -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$2"
+    yt-dlp --format mp4 --quiet -o "%(title)s" "$2"
     else
-      youtube-dl -i --quiet --extract-audio --audio-format flac --audio-quality 0 -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
+      # youtube-dl -i --quiet --extract-audio --audio-format flac --audio-quality 0 -o "`test "$PLAYLIST_FLAG" = "TRUE" && echo "%(playlist_index)s - "`%(title)s.%(ext)"s "$1"
+    yt-dlp --extract-audio --audio-format flac --audio-quality 0 --quiet -o "%(title)s" "$1"
     fi
 
   else

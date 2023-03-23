@@ -6,8 +6,8 @@ pyfiglet
 requests
 setuptools
 tqdm
-youtube-dl
 eyeD3
+yt-dlp
 thefuck
 ranger-fm
 black

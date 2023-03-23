@@ -10,7 +10,7 @@ sudo apt install -y build-essential make gcc
 sudo apt install -y build-dep rename
 sudo apt install -y libxmu-dev libgtk2.0-dev libxpm-dev
 sudo apt install -y python3-pip
-sudo apt install -y libperl-dev python-dev python3-dev ruby-dev lua5.2 liblua5.2-dev
+sudo apt install -y libperl-dev python-dev python3-dev ruby-dev
 sudo apt install -y curl wget aria2c
 sudo apt install -y curl wget aria2
 sudo apt install -y w3m
@@ -55,7 +55,7 @@ sudo apt install -y libvirt0 libvirt-bin virt-manager libguestfs-tools
 sudo apt install -y ghex
 sudo apt install -y bsdmainutils
 sudo apt install -y moreutils
-sudo apt install -y nasm
+sudo apt install -y nasm playerctl xbindkeys xdotool
 sudo apt install -y xvfb
 sudo apt install -y vim-python
 sudo apt install -y python3-venv
@@ -63,3 +63,5 @@ sudo apt install -y gnudoq
 sudo apt install -y isort python-isort python3-isort
 sudo apt install -y vagrant-libvirt libvirt-daemon-system && sudo usermod --append --groups libvirt $USER
 sudo apt install -y gdebi i3 compton i3blocks xinput
+sudo apt install -y lua
+sudo apt install -y liblua-dev
