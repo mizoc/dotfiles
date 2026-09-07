@@ -7,13 +7,9 @@ export LC_ALL=C
 cd $(dirname $0)
 path=$(pwd)
 
-echo
+for i in .??*; do
+  unlink "$HOME"/"$i"
+done
+rm -rf ~/.dotfiles
 
-echo Uninstalling...
-
-if test ! $(hostname) = 'mizoc-debian'; then
-  for i in .??*; do
-    unlink "$HOME"/"$i"
-  done
-  rm -rf ~/.dotfiles
-fi
+echo Uninstall done.

@@ -8,7 +8,7 @@ export LC_ALL=C
 cd $(dirname $0)
 path=$(pwd)
 
-if test ! $(hostname) = 'Debian11'; then
+if test ! $(hostname) = 'DESKTOP-WIN112'; then
   echo Downloading new version...
   git fetch origin master
   git reset --hard origin/master
@@ -17,4 +17,4 @@ fi
 for i in .??*; do
   [ "$i" = ".git" ] && continue
   ln -sf "$path/$i" "$HOME"/"$i"
-done && ln -fs "$path/terminator-config" "$HOME/.config/terminator/config" && ln -fs "$path/i3-config" "$HOME/.config/i3/config"  && ln -fs "$path/rofi-config" "$HOME/.config/rofi/config" && echo 'done' || echo failed
+done && ln -fs "$path/terminator-config" "$HOME/.config/terminator/config" &&  ln -fs "$path/rofi-config" "$HOME/.config/rofi/config" && echo 'done' || echo failed

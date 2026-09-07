@@ -77,12 +77,12 @@ Plug 'Shougo/unite-outline'
 Plug 'thinca/vim-quickrun'
 
 "snippet
-Plug 'SirVer/ultisnips'
+" Plug 'SirVer/ultisnips'
 Plug 'honza/vim-snippets'
 
 "Complete
-let g:plug_timeout = 300 "It takes a while to compile YouCompleteMe
-Plug 'ycm-core/YouCompleteMe', {'do': './install.py'} "Need cmake, llvm
+" let g:plug_timeout = 300 "It takes a while to compile YouCompleteMe
+" Plug 'ycm-core/YouCompleteMe', {'do': './install.py'} "Need cmake, llvm
 
 "autocomplete parenthesis
 Plug 'kana/vim-smartinput'
@@ -204,7 +204,7 @@ nmap <F7> :!go run %
 "f10でsource
 nmap <F10> :source %
 
-set clipboard=unnamed,unnamedplus,autoselect "Sync clipboard with the system
+" set clipboard=unnamed,unnamedplus,autoselect "Sync clipboard with the system
 "spell check
 set spell
 set spelllang=en,cjk
@@ -213,12 +213,12 @@ hi SpellBad cterm=underline
 hi clear SpellCap
 hi SpellCap cterm=underline,bold
 
-if $US_KEYBOARD == 1 "In normal/visual mode of US keyboard, change : to '
-  nnoremap ' :
-  nnoremap : '
-  vnoremap ' :
-  vnoremap : '
-endif
+" if $US_KEYBOARD == 1 "In normal/visual mode of US keyboard, change : to '
+"   nnoremap ' :
+"   nnoremap : '
+"   vnoremap ' :
+"   vnoremap : '
+" endif
 
 " enable undo over sessions.
 set undofile
@@ -465,10 +465,10 @@ let g:clang_format_style#style_options = {
 let g:python_pep8_indent_hang_closing = 1
 
 "Setting of simplenote.vim
-source ~/.simplenoterc
-let g:SimplenoteFiletype = "markdown"
-let g:SimplenoteVertical = 1
-command Todo simplenoteOpen -o todo f4bcafa237d24446bbfa3f15e5c5fadf
+" source ~/.simplenoterc
+" let g:SimplenoteFiletype = "markdown"
+" let g:SimplenoteVertical = 1
+" command Todo simplenoteOpen -o todo f4bcafa237d24446bbfa3f15e5c5fadf
 
 " オムニ補完設定
 autocmd FileType typescript setlocal omnifunc=lsp#complete

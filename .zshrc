@@ -203,11 +203,11 @@ alias lsc='du -sh' #ls capacity
 alias du='du -h'   #use easy-to-understand unit
 
 # shell script formatter
-if test -f $HOME/go/bin/shfmt;then
-  alias shfmt='$HOME/go/bin/shfmt -i 2 -ci -bn -fn -s' # add 'w' option to overwrite
-else
-  go install github.com/mvdan/sh/cmd/shfmt@latest
-fi
+# if test -f $HOME/go/bin/shfmt;then
+#   alias shfmt='$HOME/go/bin/shfmt -i 2 -ci -bn -fn -s' # add 'w' option to overwrite
+# else
+#   go install github.com/mvdan/sh/cmd/shfmt@latest
+# fi
 
 # pip3
 which pip3 >/dev/null 2>&1 && alias pip='pip3'
@@ -277,10 +277,6 @@ alias -g a10="awk '{print \$10}'"
 # alias setting by suffix
 alias -s py=python3
 which mpv >/dev/null 2>&1 && alias -s mp3=mpv
-
-# https://github.com/nvbn/thefuck
-# pip install thefuck
-eval $(thefuck --alias)
 
 # grep
 alias grep='grep --color=always'
@@ -696,3 +692,4 @@ zinit light-mode for \
     zdharma-continuum/zinit-annex-patch-dl \
     zdharma-continuum/zinit-annex-rust
 
+### End of Zinit's installer chunk
