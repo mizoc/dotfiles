@@ -110,6 +110,20 @@ add-zsh-hook precmd _dotfiles_precmd
 # Machine-specific settings (not tracked)
 [[ -r "$HOME/.zsh_ownrc" ]] && source "$HOME/.zsh_ownrc"
 
+# History-based suggestions; Ctrl+O accepts the current suggestion.
+ZSH_AUTOSUGGEST_STRATEGY=(history)
+for _suggest in \
+  /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/zsh-autosuggestions/zsh-autosuggestions.zsh"; do
+  if [[ -r $_suggest ]]; then
+    source "$_suggest"
+    bindkey -M viins '^O' autosuggest-accept
+    break
+  fi
+done
+unset _suggest
+
 # Syntax highlighting must be sourced after widgets and key bindings.
 for _highlight in \
   /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
