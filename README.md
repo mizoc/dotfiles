@@ -29,7 +29,7 @@ cd ~/.dotfiles && git pull --ff-only && ./install.sh --packages
 ## Customize
 
 - Vim: automatic LSP completion in supported buffers; native autocomplete elsewhere on recent Vim (older Vim uses manual completion).
-- Tab/Shift-Tab select popup candidates (`Ctrl+N`/`Ctrl+P` for manual completion), `gcc` to toggle line comments, `gc` for a selection, and `:Black` to format Python (sets up its own virtualenv on first use).
+- Tab/Shift-Tab select popup candidates (`Ctrl+N`/`Ctrl+P` for manual completion), `gcc` to toggle line comments, `gc` for a selection, and automatic Black formatting on save for Python files (`:Black` to format manually; sets up its own virtualenv on first use).
 - Python LSP: `:LspStatus` to check the connection; `:LspInstallServer pylsp` if needed.
 - Add Vim plugins with `Plug 'owner/repo'` in `.vimrc`, then run `:PlugInstall`.
 - Zsh: accept history suggestions with Ctrl+O. Put local settings in `~/.zsh_ownrc`.

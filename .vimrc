@@ -105,6 +105,12 @@ augroup mizoc_filetypes
   autocmd FileType * setlocal formatoptions-=ro
 augroup END
 
+" Format Python files before writing them.
+augroup mizoc_black
+  autocmd!
+  autocmd BufWritePre *.py,*.pyi if exists(':Black') == 2 && has('python3') | Black | endif
+augroup END
+
 " Key bindings
 let mapleader = "\<Space>"
 inoremap jj <Esc>
