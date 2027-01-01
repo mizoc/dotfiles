@@ -1,79 +1,58 @@
-# my dotfiles
-[![MIT License](http://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
+# dotfiles
 
-## Installtion
-First of all, install zsh, curl, git.
+Minimal personal Vim and Zsh configuration for Linux.
 
-automatically:
-```bash
-$bash -c "$(curl -L raw.github.com/mizoc/dotfiles/master/install.sh)"
+- Vim: Badwolf, vim-plug, familiar key bindings, and built-in completion.
+- Zsh: Vi mode, native completion, history, Git/SSH prompt, and syntax highlighting.
+- Python is installed through the system package manager; project packages belong in a virtual environment.
+
+## Installation
+
+On Debian/Ubuntu:
+
+```sh
+sudo apt install git curl vim zsh zsh-syntax-highlighting python3 python3-venv
+git clone https://github.com/mizoc/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+./install.sh
 ```
 
-manually:
-```bash
-$git clone https://github.com/mizoc/dotfiles ~/.dotfiles
-$cd $_
-$make
+On other distributions, install the equivalent packages using your package manager.
+The installer creates symlinks for `~/.vimrc` and `~/.zshrc`, backs up existing
+configurations in `~/.dotfiles-backup.*`, and installs vim-plug and Badwolf.
+It does not require sudo, compile Vim, or modify global Git settings.
+If syntax highlighting is not installed, Zsh still starts normally.
+
+To make Zsh the login shell, if desired:
+
+```sh
+chsh -s "$(command -v zsh)"
 ```
+
+Log out and back in, or run `exec zsh` to try the configuration now.
 
 ## Update
-```bash
-$dot update
+
+```sh
+cd ~/.dotfiles
+git pull --ff-only
 ```
 
-## Check
-check whether my favorite apps are installed.
-```bash
-$dot check
-✔  conky 1.10.8 compiled Tue May 15 07:41:03 UTC 2018 for Linux 4.9.0-6-amd64 x86_64
-✔  gh version 1.4.0 (2020-12-15)
-✔  mpv 0.29.1 Copyright © 2000-2018 mpv/MPlayer/mplayer2 projects
-✔  fzf 0.17.5
-✔  gem 2.7.6.2
-✔  git version 2.20.1
-✔  Mozilla Firefox 83.0
-✔  zsh 5.7.1 (x86_64-debian-linux-gnu)
-✔  alacritty 0.6.0-dev (ec42b42)
-✔  Vagrant 2.2.3
-✔  black, version 20.8b1
-✔  terminator 1.91
-✔  ruby 2.5.5p157 (2019-03-15 revision 67260) [x86_64-linux-gnu]
-✔  pip 20.3.3 from /usr/local/lib/python2.7/dist-packages/pip (python 2.7)
-✔  Python 3.7.3
-✔  go version go1.15.3 linux/amd64
-✔  python
-✔  vim
-✔  curl
-✔  wget
-✔  ssh
-✔  peco
-✔  gcc
-✔  g++
-✔  rofi
-✔  simplenote
-✔  ffmpeg
-✔  skypeforlinux
-✔  discord
-✔  slack
-```
+The linked files are updated automatically. Start a new Zsh session and
+restart Vim to load changes. After updating from the previous dotfiles layout,
+run `./install.sh` once. Old links to deleted files and previously installed
+packages/plugins are not removed automatically.
 
-## Uninstalltion
-```bash
-$dot uninstall
-```
+## Plugins
 
-## Other functions
-move ~/.dotfiles
-```bash
-$dot
-```
-move previous directory
-```bash
-$dot back
-```
+To add a Vim plugin, insert a `Plug 'owner/repository'` line in the plugin
+section of `.vimrc` and run `:PlugInstall` in Vim. Use `:PlugUpdate` to update
+installed plugins and `:PlugClean` (after reviewing its list) to remove unused
+plugins.
 
-## Licence
-[MIT](https://github.com/mizoc/dotfiles/blob/master/LICENSE)
+Zsh uses the distro's `zsh-syntax-highlighting` package rather than a plugin
+manager. Machine-specific settings can be placed in `~/.zsh_ownrc`.
 
-## Author
-[mizoc](https://github.com/mizoc)
+## License
+
+MIT
