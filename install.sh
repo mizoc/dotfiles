@@ -1,81 +1,97 @@
-#!/bin/bash
-#Author:mizoc
-#Licence:MIT
+#!/bin/sh
+set -eu
 
-#DL
-cd ~/.dotfiles
-set -u
-export LANG=C
-export LC_ALL=C
-CURRENT_PATH=~/.dotfiles
+install_packages() {
+  if ! command -v apt-get >/dev/null 2>&1 || ! command -v dpkg-query >/dev/null 2>&1; then
+    return
+  fi
+  missing=''
+  for pkg in git curl vim zsh zsh-autosuggestions zsh-syntax-highlighting python3 python3-venv; do
+    if [ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != 'install ok installed' ]; then
+      missing="$missing $pkg"
+    fi
+  done
+  if [ -n "$missing" ]; then
+    if [ "$(id -u)" -eq 0 ]; then
+      apt-get update
+      apt-get install -y $missing
+    else
+      sudo apt-get update
+      sudo apt-get install -y $missing
+    fi
+  fi
+}
 
-#show msg
-clear
-cat <<END
-      __      __  _____ __
-  ____/ /___  / /_/ __(_) /__  _____
- / __  / __ \/ __/ /_/ / / _ \/ ___/
-/ /_/ / /_/ / /_/ __/ / /  __(__  )
-\__,_/\____/\__/_/ /_/_/\___/____/
-END
+main() {
+  if [ "${1:-}" = '--bootstrap' ]; then
+    target="$HOME/.dotfiles"
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      printf '%s already exists. Update your existing checkout instead.\n' "$target" >&2
+      exit 1
+    fi
+    install_packages
+    git clone https://github.com/mizoc/dotfiles.git "$target"
+    exec sh "$target/install.sh"
+  fi
 
-#mkdirs
-mkdir -p $HOME/src/github.com
-mkdir -p $HOME/tmp
+  repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+  for name in .vimrc .zshrc; do
+    [ -f "$repo/$name" ] || { printf 'Missing file: %s/%s\n' "$repo" "$name" >&2; exit 1; }
+  done
 
-#link dotfiles
-cd $CURRENT_PATH
-./update.sh
+  # Opt-in package installation for an existing checkout.
+  if [ "${1:-}" = '--packages' ]; then
+    install_packages
+  elif [ "$#" -ne 0 ]; then
+    printf 'Usage: %s [--packages]\n' "$0" >&2
+    exit 1
+  fi
 
-#if has any package manager, install my favorit pkgs
-which test 'apt' >/dev/null 2>&1
-if test $? -eq 0; then
-  sh $CURRENT_PATH/myapt.sh
-fi
+  for cmd in git curl vim zsh; do
+    command -v "$cmd" >/dev/null 2>&1 || {
+      printf 'Missing dependency: %s (see README)\n' "$cmd" >&2
+      exit 1
+    }
+  done
 
-#install python pkgs
-sudo python3 -m pip install --upgrade pip
-sudo pip install -r $CURRENT_PATH/python-pkgs.txt
+  backup=''
+  tmp=''
+  trap '[ -z "$tmp" ] || rm -f -- "$tmp"' EXIT
+  trap 'exit 1' HUP INT TERM
 
-#vim-plug
-echo "Downloading vim-plug..."
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim && echo 'done'
+  # Install vim-plug only if it is not already present.
+  plug="$HOME/.vim/autoload/plug.vim"
+  if [ ! -f "$plug" ]; then
+    mkdir -p -- "$(dirname -- "$plug")"
+    tmp=$(mktemp "$(dirname -- "$plug")/plug.XXXXXXXX")
+    curl -fLsS --retry 2 -o "$tmp" \
+      https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+    mv -- "$tmp" "$plug"
+    tmp=''
+  fi
 
-#zinit
-echo "Downloading zinit..."
-bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+  # Back up existing files (including symlinks) before replacing them.
+  for name in .vimrc .zshrc; do
+    src="$repo/$name"
+    dst="$HOME/$name"
+    if [ "$src" = "$dst" ] || { [ -L "$dst" ] && [ "$(readlink -f -- "$dst")" = "$src" ]; }; then
+      continue
+    fi
+    if [ -e "$dst" ] || [ -L "$dst" ]; then
+      [ -n "$backup" ] || backup=$(mktemp -d "$HOME/.dotfiles-backup.XXXXXXXX")
+      mv -- "$dst" "$backup/$name"
+      printf 'Backed up %s to %s\n' "$dst" "$backup"
+    fi
+    ln -s -- "$src" "$dst"
+  done
 
-#font
-echo "Downloading fonts for vim..."
-mkdir -p ~/.local/share/fonts
-cd ~/.local/share/fonts && curl -fLo "Droid Sans Mono for Powerline Nerd Font Complete.otf" https://github.com/ryanoasis/nerd-fonts/raw/master/patched-fonts/DroidSansMono/complete/Droid%20Sans%20Mono%20Nerd%20Font%20Complete.otf && echo 'done'
-cd
+  # Install configured Vim plugins, including Badwolf.
+  vim -Nu "$repo/.vimrc" -i NONE -n -es '+PlugInstall --sync' '+qall!'
+  if [ ! -f "$HOME/.vim/plugged/badwolf/colors/badwolf.vim" ]; then
+    printf 'Badwolf installation failed. Run :PlugInstall in Vim.\n' >&2
+    exit 1
+  fi
+  printf 'Installed. Start zsh to use the new configuration.\n'
+}
 
-#git setting
-git config --global core.pager "more"      #エスケープコード認識
-git config --global core.quotepath "false" #日本語文字化け対策
-git config --glob alias.tree 'log --graph --pretty=format:"%x09%C(auto) %h %Cgreen %ar %Creset%x09by \"%C(cyan ul)%an%Creset\" %x09%C(auto)%s %d"'
-git config --global pretty.medium-reverse "format:%C(red reverse)%d%Creset%C(white reverse) %h% Creset %C(green reverse) %an %Creset %C(cyan)%ar%Creset%n%C(white bold)%w(80)%s%Creset%n%n%w(80,2,2)%b"
-git config --global alias.tags "tag -l"
-git config --global alias.branches 'branch -a'
-git config --global alias.cm 'commit'
-git config --global alias.st 'status -sb'
-git config --global commit.template ~/.commit_template
-
-
-#DL vim
-sudo apt remove vim
-[ -f ~/src/vim ] || git clone https://github.com/vim/vim ~/src/github.com/vim/vim
-cd ~/src/github.com/vim/vim
-./configure --prefix=/usr/local  --with-features=huge  --enable-multibyte  --enable-perlinterp  --enable-terminal  --enable-python3interp  --enable-rubyinterp  --enable-luainterp  --with-luajit  --enable-fail-if-missing --enable-gui=gtk2
-make -j4 && sudo make install
-cd $CURRENT_PATH
-
-#neovim link setting files with vim
-mkdir -p $HOME/.config
-ln -s $HOME/.vim $HOME/.config/nvim
-ln -s $HOME/.vimrc $HOME/.config/nvim/init.vim
-
-#Last msg
-echo OK, installed.
-test -n $ZSH_VERSION && exec `which zsh`
+main "$@"
