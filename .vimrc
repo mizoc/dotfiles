@@ -7,8 +7,24 @@ scriptencoding utf-8
 if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
   call plug#begin('~/.vim/plugged')
   Plug 'sjl/badwolf'
+  Plug 'ervandew/supertab'
+  Plug 'prabirshrestha/vim-lsp'
+  Plug 'mattn/vim-lsp-settings'
+  Plug 'prabirshrestha/asyncomplete.vim'
+  Plug 'prabirshrestha/asyncomplete-lsp.vim'
+  Plug 'tpope/vim-commentary'
+  Plug 'psf/black', { 'branch': 'stable' }
   call plug#end()
 endif
+
+" Completion: SuperTab owns Tab/Shift-Tab; asyncomplete opens the popup.
+let g:SuperTabDefaultCompletionType = '<c-n>'
+let g:asyncomplete_auto_completeopt = 0
+set completeopt=menuone,noinsert,noselect
+if exists('+autocomplete')
+  set noautocomplete
+endif
+let g:lsp_settings_filetype_python = ['pylsp']
 
 " Appearance
 syntax enable

@@ -6,7 +6,7 @@ install_packages() {
     return
   fi
   missing=''
-  for pkg in git curl vim zsh zsh-autosuggestions zsh-syntax-highlighting python3 python3-venv; do
+  for pkg in git curl vim-nox zsh zsh-autosuggestions zsh-syntax-highlighting python3 python3-venv python3-pylsp; do
     if [ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != 'install ok installed' ]; then
       missing="$missing $pkg"
     fi
@@ -85,11 +85,15 @@ main() {
     ln -s -- "$src" "$dst"
   done
 
-  # Install configured Vim plugins, including Badwolf.
-  vim -Nu "$repo/.vimrc" -i NONE -n -es '+PlugInstall --sync' '+qall!'
+  # Install configured Vim plugins.
+  vim -Nu "$repo/.vimrc" -i NONE -n -es '+PlugInstall --sync' \
+    '+if !empty(filter(copy(g:plugs), "!isdirectory(v:val.dir)")) | cquit | endif' '+qall!'
   if [ ! -f "$HOME/.vim/plugged/badwolf/colors/badwolf.vim" ]; then
     printf 'Badwolf installation failed. Run :PlugInstall in Vim.\n' >&2
     exit 1
+  fi
+  if ! vim --version | grep -Eq '\+python3(/dyn)?([[:space:]]|$)'; then
+    printf 'Black requires Vim with Python 3.11+ support (e.g. vim-nox).\n' >&2
   fi
   printf 'Installed. Start zsh to use the new configuration.\n'
 }
