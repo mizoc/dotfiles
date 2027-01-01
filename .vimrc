@@ -7,8 +7,61 @@ scriptencoding utf-8
 if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
   call plug#begin('~/.vim/plugged')
   Plug 'sjl/badwolf'
+  Plug 'prabirshrestha/vim-lsp'
+  Plug 'mattn/vim-lsp-settings'
+  Plug 'prabirshrestha/asyncomplete.vim'
+  Plug 'prabirshrestha/asyncomplete-lsp.vim'
+  Plug 'tpope/vim-commentary'
+  Plug 'psf/black', { 'branch': 'stable' }
   call plug#end()
 endif
+
+" Completion: choose one popup per buffer.
+let g:asyncomplete_auto_completeopt = 0
+let g:asyncomplete_auto_popup = 1
+let g:asyncomplete_enable_for_all = 0
+let g:lsp_settings_filetype_python = ['pylsp']
+set completeopt=menuone,noinsert,noselect
+if exists('+autocomplete')
+  set autocomplete
+endif
+if exists('+autocompletedelay')
+  set autocompletedelay=100
+endif
+
+" Use LSP completion where available; otherwise use native autocomplete.
+function! s:configure_completion() abort
+  let l:use_lsp = 0
+  if exists('g:asyncomplete_loaded') && exists('*lsp#get_allowed_servers')
+    for l:server in lsp#get_allowed_servers()
+      if lsp#is_server_running(l:server)
+        let l:capabilities = lsp#get_server_capabilities(l:server)
+        if has_key(l:capabilities, 'completionProvider')
+          let l:use_lsp = 1
+          break
+        endif
+      endif
+    endfor
+    if l:use_lsp
+      call asyncomplete#enable_for_buffer()
+    else
+      call asyncomplete#disable_for_buffer()
+    endif
+  endif
+  if exists('+autocomplete')
+    if l:use_lsp
+      setlocal noautocomplete
+    else
+      setlocal autocomplete
+    endif
+  endif
+endfunction
+
+augroup mizoc_completion
+  autocmd!
+  autocmd BufEnter,FileType * call s:configure_completion()
+  autocmd User lsp_buffer_enabled,lsp_server_exit call s:configure_completion()
+augroup END
 
 " Appearance
 syntax enable
@@ -55,6 +108,8 @@ augroup END
 " Key bindings
 let mapleader = "\<Space>"
 inoremap jj <Esc>
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 nnoremap j gj
 nnoremap k gk
 nnoremap <silent> <Esc><Esc> :nohlsearch<CR><Esc>
