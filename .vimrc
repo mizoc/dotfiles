@@ -7,7 +7,6 @@ scriptencoding utf-8
 if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
   call plug#begin('~/.vim/plugged')
   Plug 'sjl/badwolf'
-  Plug 'ervandew/supertab'
   Plug 'prabirshrestha/vim-lsp'
   Plug 'mattn/vim-lsp-settings'
   Plug 'prabirshrestha/asyncomplete.vim'
@@ -17,8 +16,7 @@ if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
   call plug#end()
 endif
 
-" Completion: SuperTab owns Tab/Shift-Tab; choose one popup per buffer.
-let g:SuperTabDefaultCompletionType = '<c-n>'
+" Completion: choose one popup per buffer.
 let g:asyncomplete_auto_completeopt = 0
 let g:asyncomplete_auto_popup = 1
 let g:asyncomplete_enable_for_all = 0
@@ -110,6 +108,8 @@ augroup END
 " Key bindings
 let mapleader = "\<Space>"
 inoremap jj <Esc>
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 nnoremap j gj
 nnoremap k gk
 nnoremap <silent> <Esc><Esc> :nohlsearch<CR><Esc>
