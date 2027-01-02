@@ -107,6 +107,23 @@ _dotfiles_precmd() {
 }
 add-zsh-hook precmd _dotfiles_precmd
 
+# Fuzzy history, file and directory selection (optional).
+if (( $+commands[fzf] )); then
+  if _fzf_init=$(command fzf --zsh 2>/dev/null); then
+    eval "$_fzf_init"
+  else
+    # Older distro packages ship separate integration scripts.
+    for _fzf_dir in /usr/share/doc/fzf/examples /usr/share/fzf; do
+      if [[ -r "$_fzf_dir/key-bindings.zsh" ]]; then
+        [[ -r "$_fzf_dir/completion.zsh" ]] && source "$_fzf_dir/completion.zsh"
+        source "$_fzf_dir/key-bindings.zsh"
+        break
+      fi
+    done
+  fi
+  unset _fzf_init _fzf_dir
+fi
+
 # Machine-specific settings (not tracked)
 [[ -r "$HOME/.zsh_ownrc" ]] && source "$HOME/.zsh_ownrc"
 

@@ -6,7 +6,7 @@ install_packages() {
     return
   fi
   missing=''
-  for pkg in git curl vim-nox zsh zsh-autosuggestions zsh-syntax-highlighting python3 python3-venv python3-pylsp; do
+  for pkg in git curl vim-nox zsh zsh-autosuggestions zsh-syntax-highlighting python3 python3-venv python3-pylsp fzf ripgrep; do
     if [ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != 'install ok installed' ]; then
       missing="$missing $pkg"
     fi

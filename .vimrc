@@ -2,6 +2,7 @@
 set nocompatible
 set encoding=utf-8
 scriptencoding utf-8
+let mapleader = "\<Space>"
 
 " Plugins: add Plug declarations here, then run :PlugInstall.
 if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
@@ -63,6 +64,19 @@ augroup mizoc_completion
   autocmd User lsp_buffer_enabled,lsp_server_exit call s:configure_completion()
 augroup END
 
+" LSP navigation (only in buffers enabled by vim-lsp).
+function! s:configure_lsp_keys() abort
+  nmap <buffer> <silent> gd <Plug>(lsp-definition)
+  nmap <buffer> <silent> gr <Plug>(lsp-references)
+  nmap <buffer> <silent> K <Plug>(lsp-hover)
+  nmap <buffer> <silent> <leader>rn <Plug>(lsp-rename)
+endfunction
+
+augroup mizoc_lsp_keys
+  autocmd!
+  autocmd User lsp_buffer_enabled call s:configure_lsp_keys()
+augroup END
+
 " Appearance
 syntax enable
 filetype plugin indent on
@@ -73,6 +87,8 @@ catch /^Vim\%((\a\+)\)\=:E185/
   colorscheme default
 endtry
 set number relativenumber cursorline
+set scrolloff=5 sidescrolloff=5
+set splitbelow splitright breakindent
 set laststatus=2 showcmd showmatch
 set ambiwidth=double
 set list listchars=tab:▸-
@@ -82,12 +98,16 @@ set visualbell
 set backspace=indent,eol,start
 set fileencodings=ucs-bom,utf-8,euc-jp,cp932
 set fileformats=unix,dos,mac
-set autoread hidden nobackup
+set autoread hidden nobackup confirm
 set expandtab tabstop=2 shiftwidth=2 softtabstop=2
 set smartindent
 set wildmenu wildmode=full
 set history=1000
 set ignorecase smartcase incsearch hlsearch wrapscan
+if executable('rg')
+  set grepprg=rg\ --vimgrep\ --smart-case
+  set grepformat=%f:%l:%c:%m
+endif
 set foldmethod=indent foldlevelstart=99
 if has('persistent_undo')
   let s:undo_dir = expand('~/.vim/undodir')
@@ -112,7 +132,6 @@ augroup mizoc_black
 augroup END
 
 " Key bindings
-let mapleader = "\<Space>"
 inoremap jj <Esc>
 inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
@@ -135,3 +154,8 @@ nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 nnoremap <F5> :!python3 %:S
 nnoremap <F10> :source %<CR>
+
+" Machine-specific settings (not tracked)
+if filereadable(expand('~/.vimrc.local'))
+  source ~/.vimrc.local
+endif
